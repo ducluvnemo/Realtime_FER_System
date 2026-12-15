@@ -1,173 +1,179 @@
 # Realtime Facial Emotion Recognition System (FER2013)
 
-H? th?ng nh?n di?n c?m x?c khu?n m?t realtime s? d?ng **FER2013 dataset**, **MobileNetV3** v? **ONNX** model format.
+H·ªá th·ªëng nh·∫≠n di·ªán c·∫£m x√∫c khu√¥n m·∫∑t realtime s·ª≠ d·ª•ng **FER2013 dataset**, **MobileNetV3** v√† ƒë·ªãnh d·∫°ng model **ONNX**.
 
-## ?? T?nh n?ng
+## T√≠nh nƒÉng
 
-- ? Nh?n di?n **7 c?m x?c** (Angry, Disgust, Fear, Happy, Neutral, Sad, Surprise)
-- ? X? l? realtime t? webcam
-- ? Demo Mode ?? ch?y th? giao di?n
-- ? H? tr? upload ?nh t?nh ?? ki?m tra
-- ? Hi?n th? x?c su?t ph?n b? c?m x?c
-- ? Model ONNX nh?, ch?y nhanh tr?n CPU
+- Nh·∫≠n di·ªán **7 c·∫£m x√∫c** (`Angry`, `Disgust`, `Fear`, `Happy`, `Neutral`, `Sad`, `Surprise`)
+- X·ª≠ l√Ω realtime t·ª´ webcam v·ªõi MediaPipe Face Detection
+- H·ªó tr·ª£ **Demo Mode** ƒë·ªÉ ch·∫°y th·ª≠ giao di·ªán khi ch∆∞a c√≥ file `.onnx`
+- H·ªó tr·ª£ upload ·∫£nh tƒ©nh ƒë·ªÉ ki·ªÉm tra
+- Hi·ªÉn th·ªã x√°c su·∫•t ph√¢n b·ªë c·∫£m x√∫c, FPS v√† Inference Time
+- Model ONNX nh·∫π, ch·∫°y nhanh tr√™n CPU v·ªõi ONNX Runtime
 
-## ?? Y?u c?u
+## Y√™u c·∫ßu
 
 - Python 3.11+
-- Webcam (?? ch?y realtime)
-- Dataset FER2013 (t?i t? Kaggle ho?c Hugging Face)
+- Webcam (n·∫øu ch·∫°y ch·∫ø ƒë·ªô realtime)
+- Dataset FER2013 (t·∫£i t·ª´ Kaggle ho·∫∑c Hugging Face n·∫øu t·ª± hu·∫•n luy·ªán l·∫°i)
 
-## ?? H??ng d?n c?i ??t
+## H∆∞·ªõng d·∫´n c√†i ƒë·∫∑t
 
 ### 1. Clone repository
-```bash
-git clone https://github.com/ducluvnemo/Realtime_FER_System.git
+bash
+git clone [https://github.com/ducluvnemo/Realtime_FER_System.git](https://github.com/ducluvnemo/Realtime_FER_System.git)
 cd Realtime_FER_System
-```
+2. C√†i ƒë·∫∑t dependencies
+Bash
+py -3.11 -m pip install -r requirements.txt
+3. T·∫£i dataset FER2013 (n·∫øu mu·ªën t·ª± train l·∫°i)
+Option A: T·ª´ Kaggle (Khuy√™n d√πng - ƒë√£ chia s·∫µn train/ v√† test/)
 
-### 2. C?i ??t dependencies
-```bash
-pip install -r requirements.txt
-```
+T·∫£i dataset t·∫°i: https://www.kaggle.com/datasets/msambare/fer2013
 
-### 3. T?i dataset FER2013
+Gi·∫£i n√©n v√† s·∫Øp x·∫øp theo c·∫•u tr√∫c:
 
-**Option A: T? Kaggle** (Khuy?n d?ng - ?? chia s?n train/test)
-1. T?i t?: https://www.kaggle.com/datasets/msambare/fer2013
-2. Gi?i n?n v? s?p x?p c?u tr?c:
-```
+Plaintext
 Realtime_FER_System/
-Ñ•ÑüÑü data/
-Ñ†   Ñ•ÑüÑü train/
-Ñ†   Ñ†   Ñ•ÑüÑü angry/
-Ñ†   Ñ†   Ñ•ÑüÑü disgust/
-Ñ†   Ñ†   Ñ•ÑüÑü fear/
-Ñ†   Ñ†   Ñ•ÑüÑü happy/
-Ñ†   Ñ†   Ñ•ÑüÑü neutral/
-Ñ†   Ñ†   Ñ•ÑüÑü sad/
-Ñ†   Ñ†   Ñ§ÑüÑü surprise/
-Ñ†   Ñ§ÑüÑü test/
-Ñ†       Ñ•ÑüÑü angry/
-Ñ†       Ñ•ÑüÑü disgust/
-Ñ†       Ñ•ÑüÑü fear/
-Ñ†       Ñ•ÑüÑü happy/
-Ñ†       Ñ•ÑüÑü neutral/
-Ñ†       Ñ•ÑüÑü sad/
-Ñ†       Ñ§ÑüÑü surprise/
-Ñ•ÑüÑü train.py
-Ñ•ÑüÑü app.py
-Ñ§ÑüÑü models/
-```
++-- data/
+|   +-- train/
+|   |   +-- angry/
+|   |   +-- disgust/
+|   |   +-- fear/
+|   |   +-- happy/
+|   |   +-- neutral/
+|   |   +-- sad/
+|   |   +-- surprise/
+|   +-- test/
+|       +-- angry/
+|       +-- disgust/
+|       +-- fear/
+|       +-- happy/
+|       +-- neutral/
+|       +-- sad/
+|       +-- surprise/
++-- train.py
++-- app.py
++-- models/
+Option B: T·ª´ Hugging Face
 
-**Option B: T? Hugging Face**
-```bash
-# T?i fer2013-cleaned t?: https://huggingface.co/datasets/ashraq/fer2013-cleaned
-# R?i extract v?o th? m?c data/
-```
+T·∫£i dataset t·∫°i: https://huggingface.co/datasets/ashraq/fer2013-cleaned (ho·∫∑c mehmet-3emin/fer2013-cleaned)
 
-### 4. Hu?n luy?n model
+Gi·∫£i n√©n v√† s·∫Øp x·∫øp v√†o th∆∞ m·ª•c data/ theo c·∫•u tr√∫c tr√™n.
 
-Ch?y script hu?n luy?n (ch?y li?n t?c, t? ??ng recover n?u g?p l?i):
-```bash
+4. Hu·∫•n luy·ªán model v√† xu·∫•t ONNX
+Ch·∫°y script hu·∫•n luy·ªán:
+
+Bash
 py -3.11 train.py
-```
+Th√¥ng s·ªë hu·∫•n luy·ªán:
 
-**Th?ng s? hu?n luy?n:**
-- **Epochs**: 6
-- **Batch Size**: 64
-- **Learning Rate**: 1e-3
-- **Model**: MobileNetV3 Small
-- **Input Size**: 224Å~224 RGB
-- **Output**: ONNX format
+Epochs: 6
 
-Khi ho?n t?t, file model s? ???c l?u t?i: `models/emotion_mobilenetv3.onnx`
+Batch Size: 64
 
-### 5. Ch?y ?ng d?ng Streamlit
+Learning Rate: 1e-3
 
-```bash
+Model: MobileNetV3 Small
+
+Input Size: 224 x 224 RGB
+
+Output: ONNX format (models/emotion_mobilenetv3.onnx)
+
+Khi ho√†n t·∫•t, file model s·∫Ω ƒë∆∞·ª£c l∆∞u t·∫°i: models/emotion_mobilenetv3.onnx.
+
+5. Ch·∫°y ·ª©ng d·ª•ng Streamlit
+Bash
 py -3.11 -m streamlit run app.py
-```
+M·ªü tr√¨nh duy·ªát t·∫°i: http://localhost:8501
 
-M? browser t?i: **http://localhost:8501**
+C√°ch s·ª≠ d·ª•ng
+Ch·∫ø ƒë·ªô Realtime Webcam
+B·ªè t√≠ch Demo Mode tr√™n thanh b√™n tr√°i n·∫øu ƒë√£ c√≥ models/emotion_mobilenetv3.onnx
 
-## ?? C?ch s? d?ng
+B·∫•m B·∫≠t Camera
 
-### Ch? ?? Realtime Webcam
-1. B?m **? B?t Camera**
-2. H? th?ng s? ph?t hi?n khu?n m?t v? d? ?o?n c?m x?c
-3. B?m **? D?ng Camera** ?? d?ng
+H·ªá th·ªëng ph√°t hi·ªán khu√¥n m·∫∑t, d·ª± ƒëo√°n c·∫£m x√∫c v√† hi·ªÉn th·ªã FPS, Inference Time c√πng bi·ªÉu ƒë·ªì x√°c su·∫•t
 
-### Ch? ?? Test ?nh t?nh
-1. Ch?n tab **??? Test ?nh t?nh**
-2. Upload ?nh JPG/PNG
-3. H? th?ng s? ph?n t?ch v? hi?n th? k?t qu?
+B·∫•m D·ª´ng Camera ƒë·ªÉ ng·∫Øt lu·ªìng webcam
 
-### Demo Mode
-- N?u ch?a c? file `models/emotion_mobilenetv3.onnx`, h? th?ng s? ch?y **Demo Mode**
-- D?ng ?? test giao di?n m? kh?ng c?n model th?c
+Ch·∫ø ƒë·ªô Test ·∫£nh tƒ©nh
+Ch·ªçn tab Test ·∫£nh tƒ©nh
 
-## ?? K?t qu? d? ki?n
+Upload ·∫£nh JPG/PNG
 
-- **Test Accuracy**: 60-75% (t?y v?o hyperparameter)
-- **FPS realtime**: 25-35 FPS (tr?n CPU)
-- **Inference time**: 15-25ms per frame
+H·ªá th·ªëng ph√¢n t√≠ch khu√¥n m·∫∑t v√† hi·ªÉn th·ªã k·∫øt qu·∫£ d·ª± ƒëo√°n
 
-## ?? C?u tr?c project
+Demo Mode
+N·∫øu ch∆∞a c√≥ file models/emotion_mobilenetv3.onnx (ho·∫∑c khi b·∫≠t th·ªß c√¥ng tr√™n giao di·ªán), h·ªá th·ªëng ch·∫°y ·ªü Demo Mode ƒë·ªÉ ki·ªÉm tra giao di·ªán v√† lu·ªìng x·ª≠ l√Ω.
 
-```
+K·∫øt qu·∫£ tham kh·∫£o
+Test Accuracy: ~60-75% (t√πy s·ªë epoch v√† hyperparameter)
+
+FPS realtime: ~25-35 FPS (tr√™n CPU)
+
+Inference time: ~15-25ms per frame
+
+C·∫•u tr√∫c project
+Plaintext
 Realtime_FER_System/
-Ñ•ÑüÑü train.py              # Script hu?n luy?n model
-Ñ•ÑüÑü app.py                # Giao di?n Streamlit
-Ñ•ÑüÑü requirements.txt      # Dependencies
-Ñ•ÑüÑü README.md             # H??ng d?n n?y
-Ñ•ÑüÑü .gitignore           # Git ignore file
-Ñ•ÑüÑü data/                # Dataset (kh?ng ???c push l?n Git)
-Ñ†   Ñ•ÑüÑü train/
-Ñ†   Ñ§ÑüÑü test/
-Ñ§ÑüÑü models/              # Model files (kh?ng ???c push l?n Git)
-    Ñ§ÑüÑü emotion_mobilenetv3.onnx
-```
++-- train.py                 # Script hu·∫•n luy·ªán model & xu·∫•t ONNX
++-- app.py                   # Giao di·ªán Streamlit & inference realtime
++-- requirements.txt         # Danh s√°ch th∆∞ vi·ªán ph·ª• thu·ªôc
++-- README.md                # T√†i li·ªáu h∆∞·ªõng d·∫´n
++-- .gitignore               # C·∫•u h√¨nh lo·∫°i tr·ª´ file/th∆∞ m·ª•c khi ƒë·∫©y Git
++-- data/                    # Dataset FER2013 (kh√¥ng push l√™n GitHub)
+|   +-- train/
+|   +-- test/
++-- models/                  # Ch·ª©a model ƒë√£ xu·∫•t
+    +-- emotion_mobilenetv3.onnx
+X·ª≠ l√Ω s·ª± c·ªë th∆∞·ªùng g·∫∑p
+L·ªói: "Kh√¥ng th·ªÉ m·ªü webcam"
+Ki·ªÉm tra l·∫°i Camera ID trong sidebar (m·∫∑c ƒë·ªãnh: 0)
 
-## ?? Troubleshooting
+Th·ª≠ ƒë·ªïi sang 1, 2, ... n·∫øu m√°y c√≥ nhi·ªÅu camera ho·∫∑c ·ª©ng d·ª•ng kh√°c ƒëang chi·∫øm webcam
 
-### L?i: "Kh?ng th? m? webcam"
-- Ki?m tra Camera ID trong sidebar (m?c ??nh: 0)
-- Th? thay ??i th?nh 1, 2, ... n?u c? nhi?u camera
+L·ªói: "Ch∆∞a t√¨m th·∫•y file .onnx"
+Ch·∫°y py -3.11 train.py ƒë·ªÉ t·∫°o models/emotion_mobilenetv3.onnx
 
-### L?i: "Ch?a t?m th?y file .onnx"
-- Ch?y `train.py` ?? hu?n luy?n model
-- Ho?c b?t **Demo Mode** ?? ch?y th?
+Ho·∫∑c b·∫≠t Demo Mode ƒë·ªÉ ch·∫°y th·ª≠ giao di·ªán
 
-### L?i: "CUDA out of memory"
-- Script s? t? ??ng recover
-- N?u v?n l?i, gi?m `BATCH_SIZE` trong `train.py` xu?ng 32 ho?c 16
+L·ªói thi·∫øu th∆∞ vi·ªán khi export ONNX (onnxscript / onnx)
+C√†i b·ªï sung b·∫±ng l·ªánh:
 
-### L?i: Dataset kh?ng t?m th?y
-- Ki?m tra c?u tr?c th? m?c `data/train/` v? `data/test/`
-- ??m b?o c?c th? m?c c?m x?c c? ch? th??ng: angry, disgust, fear, happy, neutral, sad, surprise
+Bash
+py -3.11 -m pip install onnxscript onnx
+L·ªói: Kh√¥ng t√¨m th·∫•y dataset khi train
+Ki·ªÉm tra l·∫°i c·∫•u tr√∫c th∆∞ m·ª•c data/train/ v√† data/test/
 
-## ?? Ghi ch?
+ƒê·∫£m b·∫£o ƒë·ªß 7 th∆∞ m·ª•c l·ªõp c·∫£m x√∫c (angry, disgust, fear, happy, neutral, sad, surprise)
 
-- **Dataset**: FER2013 c? ~28,700 ?nh train v? ~3,589-7,178 ?nh test (48Å~48 grayscale)
-- **Model**: MobileNetV3 Small ???c resize th?nh 224Å~224 RGB
-- **Format xu?t**: ONNX ?? c? t?nh t??ng th?ch cao
-- **Ch?y li?n t?c**: Script `train.py` s? t? ??ng kh?i ??ng l?i n?u g?p l?i
+Ghi ch√∫
+Dataset: FER2013 c√≥ ~28,700 ·∫£nh train v√† ~3,589-7,178 ·∫£nh test (k√≠ch th∆∞·ªõc g·ªëc 48x48 grayscale)
 
-## ?? Tham kh?o
+Ti·ªÅn x·ª≠ l√Ω: ·∫¢nh khu√¥n m·∫∑t ƒë∆∞·ª£c resize v·ªÅ 224x224 RGB v√† chu·∫©n h√≥a tr∆∞·ªõc khi ƒë∆∞a v√†o MobileNetV3 Small
 
-- FER2013 Dataset: https://www.kaggle.com/datasets/msambare/fer2013
-- MediaPipe Face Detection: https://mediapipe.dev/
-- MobileNetV3: https://pytorch.org/vision/stable/models/mobilenetv3.html
-- ONNX Runtime: https://onnxruntime.ai/
+ƒê·ªãnh d·∫°ng xu·∫•t: ONNX gi√∫p suy lu·∫≠n nhanh v√† t∆∞∆°ng th√≠ch t·ªët v·ªõi onnxruntime
 
-## ?? Li?n h?
+T√†i li·ªáu tham kh·∫£o
+FER2013 Dataset: https://www.kaggle.com/datasets/msambare/fer2013
 
+MediaPipe Face Detection: https://mediapipe.dev/
+
+MobileNetV3: https://pytorch.org/vision/stable/models/mobilenetv3.html
+
+ONNX Runtime: https://onnxruntime.ai/
+
+Li√™n h·ªá
 GitHub: https://github.com/ducluvnemo/Realtime_FER_System
 
-## ?? License
+License
+MIT License - T·ª± do s·ª≠ d·ª•ng cho m·ª•c ƒë√≠ch h·ªçc t·∫≠p v√† nghi√™n c·ª©u.
 
-MIT License - T? do s? d?ng cho m?c ??ch h?c t?p v? th??ng m?i
 
 ---
 
-**Happy Emotion Recognition! ??**
+### M·∫πo ghi file ƒë√∫ng chu·∫©n UTF-8 t·ª´ PowerShell (ƒë·ª° b·ªã l·ªói font l·∫ßn sau)
+N·∫øu b·∫°n mu·ªën t·ª± t·∫°o/ghi l·∫°i file b·∫±ng PowerShell m√† kh√¥ng b·ªã l·ªói d·∫•u ti·∫øng Vi·ªát, lu√¥n d√πng `-Encoding utf8` (v√≠ d·ª• `Out-File -FilePath README.md -Encoding utf8`) v√† m·ªü file b·∫±ng Notepad / Visual Studio ki·ªÉm tra l·∫°i ti·∫øng Vi·ªát tr∆∞·ªõc khi `git add` v√† `git push`.
+
+Sau khi l∆∞u file `README.md` xong, b·∫°n ch·ªâ c·∫ßn ch·∫°y `git add README.md`, `git commit -m "Fix README
