@@ -20,13 +20,14 @@ Hệ thống nhận diện cảm xúc khuôn mặt realtime sử dụng **FER201
 ## Hướng dẫn cài đặt
 
 ### 1. Clone repository
+
 bash
 git clone [https://github.com/ducluvnemo/Realtime_FER_System.git](https://github.com/ducluvnemo/Realtime_FER_System.git)
 cd Realtime_FER_System
-2. Cài đặt dependencies
+### 2. Cài đặt dependencies
 Bash
 py -3.11 -m pip install -r requirements.txt
-3. Tải dataset FER2013 (nếu muốn tự train lại)
+### 3. Tải dataset FER2013 (nếu muốn tự train lại)
 Option A: Từ Kaggle (Khuyên dùng - đã chia sẵn train/ và test/)
 
 Tải dataset tại: https://www.kaggle.com/datasets/msambare/fer2013
@@ -61,7 +62,7 @@ Tải dataset tại: https://huggingface.co/datasets/ashraq/fer2013-cleaned (ho�
 
 Giải nén và sắp xếp vào thư mục data/ theo cấu trúc trên.
 
-4. Huấn luyện model và xuất ONNX
+### 4. Huấn luyện model và xuất ONNX
 Chạy script huấn luyện:
 
 Bash
@@ -82,7 +83,7 @@ Output: ONNX format (models/emotion_mobilenetv3.onnx)
 
 Khi hoàn tất, file model sẽ được lưu tại: models/emotion_mobilenetv3.onnx.
 
-5. Chạy ứng dụng Streamlit
+### 5. Chạy ứng dụng Streamlit
 Bash
 py -3.11 -m streamlit run app.py
 Mở trình duyệt tại: http://localhost:8501
@@ -148,14 +149,14 @@ Kiểm tra lại cấu trúc thư mục data/train/ và data/test/
 
 Đảm bảo đủ 7 thư mục lớp cảm xúc (angry, disgust, fear, happy, neutral, sad, surprise)
 
-Ghi chú
+### Ghi chú
 Dataset: FER2013 có ~28,700 ảnh train và ~3,589-7,178 ảnh test (kích thước gốc 48x48 grayscale)
 
 Tiền xử lý: Ảnh khuôn mặt được resize về 224x224 RGB và chuẩn hóa trước khi đưa vào MobileNetV3 Small
 
 Định dạng xuất: ONNX giúp suy luận nhanh và tương thích tốt với onnxruntime
 
-Tài liệu tham khảo
+### Tài liệu tham khảo
 FER2013 Dataset: https://www.kaggle.com/datasets/msambare/fer2013
 
 MediaPipe Face Detection: https://mediapipe.dev/
@@ -164,16 +165,8 @@ MobileNetV3: https://pytorch.org/vision/stable/models/mobilenetv3.html
 
 ONNX Runtime: https://onnxruntime.ai/
 
-Liên hệ
+### Liên hệ
 GitHub: https://github.com/ducluvnemo/Realtime_FER_System
 
-License
+### License
 MIT License - Tự do sử dụng cho mục đích học tập và nghiên cứu.
-
-
----
-
-### Mẹo ghi file đúng chuẩn UTF-8 từ PowerShell (đỡ bị lỗi font lần sau)
-Nếu bạn muốn tự tạo/ghi lại file bằng PowerShell mà không bị lỗi dấu tiếng Việt, luôn dùng `-Encoding utf8` (ví dụ `Out-File -FilePath README.md -Encoding utf8`) và mở file bằng Notepad / Visual Studio kiểm tra lại tiếng Việt trước khi `git add` và `git push`.
-
-Sau khi lưu file `README.md` xong, bạn chỉ cần chạy `git add README.md`, `git commit -m "Fix README
